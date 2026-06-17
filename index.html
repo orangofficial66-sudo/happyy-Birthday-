@@ -1,0 +1,74 @@
+}
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Ucapan ulang tahun untuk Zanbilla">
+    <section class="card">
+      <div class="age-mark" aria-label="17 tahun">17</div>
+      <h1>Happy Birthday</h1>
+      <h2>Zanbilla ke-17 Tahun</h2>
+      <div class="message" id="typing" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const text = `Selamat ulang tahun Zanbilla!
+
+Hari ini cantikk nyaa akuu 17 tahun.
+Semoga setiap langkahmu dipenuhi kebahagiaan,
+kesuksesan, kesehatan, dan orang-orang baik.
+
+Tetaplah menjadi pribadi yang kuat,
+ceria, dan selalu percaya pada impianmu.
+
+Selamat menikmati hari spesialmu!
+`;
+
+    const typing = document.getElementById("typing");
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    let index = 0;
+
+    function typeWriter() {
+      if (index <= text.length) {
+        typing.textContent = text.slice(0, index);
+        typing.appendChild(cursor);
+        index += 1;
+        window.setTimeout(typeWriter, 38);
+      } else {
+        cursor.remove();
+      }
+    }
+
+    function createFlower() {
+      const flower = document.createElement("div");
+      const flowers = ["🌸", "🌺", "🌷", "🌹", "💮"];
+      flower.className = "flower";
+      flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.setProperty("--x", `${Math.random() * 100}vw`);
+      flower.style.setProperty("--size", `${Math.random() * 18 + 22}px`);
+      flower.style.setProperty("--duration", `${Math.random() * 5 + 6}s`);
+      flower.style.setProperty("--delay", `${Math.random() * 0.4}s`);
+      flower.style.setProperty("--drift", `${Math.random() * 90 - 45}px`);
+      document.body.appendChild(flower);
+      window.setTimeout(() => flower.remove(), 12000);
+    }
+
+    function createSparkles() {
+      for (let i = 0; i < 16; i += 1) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        spark.style.setProperty("--top", `${Math.random() * 100}vh`);
+        spark.style.setProperty("--left", `${Math.random() * 100}vw`);
+        spark.style.setProperty("--speed", `${Math.random() * 2 + 1.8}s`);
+        document.body.appendChild(spark);
+      }
+    }
+
+    typeWriter();
+    createSparkles();
+    window.setInterval(createFlower, 300);
+  </script>
+</body>
+</html>
